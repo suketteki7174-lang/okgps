@@ -1,0 +1,23 @@
+const CACHE = "suket-teki-v1";
+
+const urlsToCache = [
+  "/gpsku2/index.html",
+  "/gpsku2/manifest.json",
+  "/gpsku2/logo.png",
+  "/gpsku2/icon-192.png",
+  "/gpsku2/icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE).then(cache => cache.addAll(urlsToCache))
+  );
+});
+
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      return response || fetch(event.request);
+    })
+  );
+});
